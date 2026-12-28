@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Creator Studio - FlipPlay</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .navbar h1 {
+            font-size: 26px;
+        }
+        .nav-links a,
+        .nav-links button {
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            margin-left: 8px;
+        }
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+        h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+        form div {
+            margin-bottom: 14px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #555;
+        }
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52,152,219,0.2);
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        button[type="submit"]:hover { background-color: #2980b9; }
+        button[type="submit"]:disabled { background-color: #95a5a6; cursor: not-allowed; }
+        .error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 4px;
+            display: block;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        tr:last-child td { border-bottom: none; }
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>Creator Studio</h1>
+        <div class="nav-links">
+            <a href="index.html" class="btn-primary">Kembali ke Beranda</a>
+            <button onclick="logout()" class="btn-danger">Logout</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Tambah Media Baru</h2>
+        <form id="media-form">
+            <div>
+                <label>Judul:</label>
+                <input type="text" name="judul" id="judul">
+                <span id="error-judul" class="error"></span>
+            </div>
+            <div>
+                <label>Jenis:</label>
+                <input type="text" name="jenis" id="jenis">
+                <span id="error-jenis" class="error"></span>
+            </div>
+            <div>
+                <label>Genre:</label>
+                <input type="text" name="genre" id="genre">
+                <span id="error-genre" class="error"></span>
+            </div>
+            <div>
+                <label>Cover (gambar):</label>
+                <input type="file" name="file_path" id="file_path" accept="image/*">
+                <span id="error-file_path" class="error"></span>
+            </div>
+            <button type="submit" id="submit-btn">Simpan</button>
+        </form>
+    </div>
+
+    <h2>Daftar Media</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Judul</th>
+                <th>Jenis</th>
+                <th>Genre</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="media-list"></tbody>
+    </table>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
