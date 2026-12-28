@@ -1,6 +1,6 @@
 # FlipPlay - Demo Modul 6
 
-Proyek ini adalah integrasi frontend (HTML + JavaScript murni) dengan REST API FlipPlay (Laravel) dari Demo Modul 4-5.
+Proyek ini adalah integrasi frontend (HTML + JavaScript murni) dengan REST API FlipPlay (Laravel).
 
 ## Struktur Folder
 
